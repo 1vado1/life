@@ -1,0 +1,17 @@
+{
+  "name": "LIFE RPG — Игровой планировщик жизни",
+  "short_name": "LIFE RPG",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101522",
+  "theme_color": "#101522",
+  "description": "Игровой планировщик жизни, квестов, привычек и финансовых целей.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

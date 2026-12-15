@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<meta name="description" content="LIFE RPG — игровой планировщик жизни, привычек и финансовых целей.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>LIFE RPG</title>
+<style>
+:root{color-scheme:dark;--bg:#101522;--panel:#182338;--card:#222f43;--line:#39465c;--gold:#eac16b;--green:#77d6a0;--muted:#aab8cd;--text:#f6eedc;--danger:#ef9a9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2b43 0,#101522 48rem);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#29364c;color:var(--text);font-weight:650}button:active{transform:scale(.98)}button.primary{background:#236448;border-color:#347d5d}button.active{background:#236448;border-color:#77d6a0}button.ghost{background:transparent}button:disabled{opacity:.35;cursor:not-allowed}
+.app{max-width:900px;margin:auto;padding:16px 14px 40px}.hero{background:linear-gradient(135deg,#223653,#182338 60%,#29364c);border:1px solid #39465c;border-radius:22px;padding:20px;box-shadow:0 16px 40px #0005}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.08em;font-size:1.35rem}.brandmark{width:42px;height:42px;border-radius:13px;background:#3a3b35;display:grid;place-items:center;color:var(--gold);font-size:23px}
+.pill{border:1px solid #47745e;color:var(--green);border-radius:99px;padding:5px 10px;font-size:.72rem;font-weight:800;letter-spacing:.06em}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;margin:20px 0 6px}h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1rem;margin:0}.muted{color:var(--muted)}.small{font-size:.82rem}.eyebrow{font-size:.72rem;color:var(--muted);font-weight:800;letter-spacing:.1em}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.stat{background:#101a2b99;border:1px solid #43516a;border-radius:15px;padding:13px}.big{font-size:1.8rem;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}.progress{height:9px;background:#43516a;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .2s}
+.section{background:#182338;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.days button{padding:10px 0}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tabs button{flex:1;min-width:100px}.quest{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#222f43;border:1px solid #34445d;border-radius:13px;padding:12px;margin:8px 0}.quest.done{background:#203b37;border-color:#376a57}.quest .check{width:23px;height:23px;flex:0 0 23px;border:2px solid #8291a7;border-radius:50%;display:grid;place-items:center;color:#101522;font-size:14px}.quest.done .check{background:var(--green);border-color:var(--green)}.questbody{flex:1;min-width:0}.questtitle{font-weight:700}.questmeta{font-size:.76rem;color:var(--muted);margin-top:3px}.xp{color:var(--gold);font-size:.78rem;white-space:nowrap;font-weight:800}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.stack{display:grid;gap:9px}.notice{background:#453b29;border:1px solid #75603b;border-radius:13px;padding:13px;margin-top:12px}.greenbox{background:#203b37;border:1px solid #376a57;border-radius:13px;padding:13px}.money{font-size:2rem;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}.controls{display:flex;gap:8px;align-items:center}.controls button{flex:1}.field{width:100%;background:#101a2b;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}.habit{display:flex;align-items:center;gap:9px;background:#222f43;padding:10px;border-radius:11px;margin:7px 0}.habit input{accent-color:var(--green);width:18px;height:18px}.footer{text-align:center;color:#718096;font-size:.72rem;padding:24px 0 6px}.hide{display:none!important}.install{display:none}
+@media(min-width:650px){.app{padding:24px}.stats{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .section{margin-top:14px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero">
+ <div class="top"><div class="brand"><div class="brandmark">⚔</div>LIFE RPG</div><span class="pill">CAMPAIGN ACTIVE</span></div>
+ <div class="eyebrow" style="margin-top:22px">ГЛАВНАЯ КАМПАНИЯ · 2026–2027</div>
+ <h1>Путь героя</h1><div class="muted">Твоя жизнь — твоя игра. Прокачивай привычки, береги силы и двигайся к своим целям.</div>
+ <div class="stats">
+  <div class="stat"><div class="eyebrow">УРОВЕНЬ ГЕРОЯ</div><div class="big" id="level">1</div><div class="small muted" id="levelxp">0 / 200 XP</div><div class="progress"><i id="levelbar" style="width:0%"></i></div></div>
+  <div class="stat"><div class="eyebrow">ОПЫТ ВСЕГО</div><div class="big" id="totalxp">0</div><div class="small muted">XP за выполненные квесты</div></div>
+  <div class="stat"><div class="eyebrow">СВАДЕБНЫЙ ФОНД</div><div class="big" id="fundtop">0 ₽</div><div class="small muted">Цель 250 000 ₽</div></div>
+  <div class="stat"><div class="eyebrow">ТАКСИ В ЭТОМ МЕСЯЦЕ</div><div class="big" id="shifttop">0/20</div><div class="small muted">1 смена = 1 000 ₽ чистыми</div></div>
+ </div>
+</header>
+
+<nav class="tabs">
+ <button class="active" data-tab="map">🗺 Карта недели</button><button data-tab="finance">💰 Финансы</button><button data-tab="duty">🛡 Дежурства</button><button data-tab="stats">🏆 Герой</button>
+</nav>
+
+<section id="map" class="panel">
+ <div class="section">
+  <div class="row"><div><div class="eyebrow">ВЫБЕРИ ИГРОВОЙ ДЕНЬ</div><h2 style="margin-top:5px">Карта недели</h2></div><span class="pill" id="daycount">0 квестов</span></div>
+  <div class="days" id="days"></div>
+ </div>
+ <div class="section">
+  <div class="row"><div><div class="eyebrow" id="daylabel">ПОНЕДЕЛЬНИК</div><h2 id="daytitle">Учёба · Верх тела</h2></div><div style="text-align:right"><div class="big" style="font-size:1.3rem" id="dayxp">0 XP</div><div class="small muted" id="dayprogress">0 выполнено</div></div></div>
+  <div class="progress" style="margin:10px 0 15px"><i id="daybar" style="width:0%"></i></div>
+  <div id="quests"></div>
+  <div id="overlap" class="notice hide"><b>⚠ Пересечение работы и учёбы</b><div class="small" style="margin-top:5px">Работа до 18:00 пересекается с учёбой с 17:50. Нужно подключаться с работы либо согласовать с преподавателем опоздание или запись занятия.</div></div>
+ </div>
+ <div class="section">
+  <div class="row"><h2>🎯 Ежедневные достижения</h2><span class="small muted">до 70 XP</span></div>
+  <div class="small muted">Отмечай привычки по факту. В дни восстановления их можно пропускать без штрафа.</div>
+  <div id="habits"></div>
+ </div>
+ <div class="section row"><div><b>Прогресс дня</b><div class="small muted">Выполненные квесты и привычки</div></div><button class="ghost" id="resetday">Сбросить день</button></div>
+</section>
+
+<section id="finance" class="panel hide">
+ <div class="section">
+  <div class="eyebrow">ГЛАВНАЯ МИССИЯ · 5 ИЮНЯ 2027</div><h2>💍 Свадебный фонд</h2><div class="money" id="fundvalue">0 ₽</div>
+  <div class="row small muted"><span>Цель: 250 000 ₽</span><b id="fundpct">0%</b></div><div class="progress" style="margin:9px 0 14px"><i id="fundbar" style="width:0%"></i></div>
+  <label class="small muted" for="fundinput">Добавить фактически отложенную сумму (₽)</label><div class="controls" style="margin-top:7px"><input class="field" id="fundinput" type="number" min="0" step="100" placeholder="Например, 5000"><button class="primary" id="addfund">Добавить</button></div>
+  <div class="small muted" style="margin-top:7px">Учитывай только реальные накопления. Значение можно корректировать ниже.</div>
+  <div class="controls" style="margin-top:10px"><button id="fundminus">− 1 000 ₽</button><button id="fundplus" class="primary">+ 1 000 ₽</button></div>
+ </div>
+ <div class="section">
+  <h2>🚕 Миссия «20 смен такси»</h2><div class="money" id="shiftvalue">0 ₽</div><div class="row small muted"><span id="shiftcount">0 из 20 смен</span><span>3 часа / смена</span></div><div class="progress" style="margin:9px 0 14px"><i id="shiftbar" style="width:0%"></i></div>
+  <button class="primary" id="addshift" style="width:100%">✓ Завершил смену · +1 000 ₽</button><button class="ghost" id="resetshift" style="width:100%;margin-top:8px">Начать новый месяц</button>
+ </div>
+ <div class="section">
+  <h2>📊 План доходов в месяц</h2><div class="stack">
+   <div class="row"><span>Остаток зарплаты</span><b>9 000 ₽</b></div><div class="row"><span>Вклад супруги (предположение)</span><b>10 000 ₽</b></div><div class="row"><span>Такси · 20 смен</span><b>20 000 ₽</b></div><hr style="border-color:var(--line);width:100%"><div class="row"><b>Плановый итог</b><b style="color:var(--green)">39 000 ₽</b></div>
+  </div><p class="small muted">Прогноз накоплений в исходном плане: около 220 350 ₽ (примерно 88% цели). Это ориентир, а не гарантированный результат; фактический план зависит от дат и расходов.</p>
+ </div>
+ <div class="section">
+  <h2>🐉 Главный босс — кредиты</h2><div class="money">1 501 000 ₽</div><div class="stack small"><div class="row"><span>Кредит №1 · 31,7%</span><b>1 034 000 ₽</b></div><div class="row"><span>Кредит №2 · ставка неизвестна</span><b>467 000 ₽</b></div><div class="row"><span>Минимальные платежи</span><b>51 000 ₽/мес.</b></div></div><p class="small muted">После свадебной цели — стратегия досрочного погашения с приоритетом эффективной ставки, не пропуская обязательные платежи.</p>
+ </div>
+</section>
+
+<section id="duty" class="panel hide">
+ <div class="section"><div class="eyebrow">ОСОБЫЙ РЕЖИМ</div><h2>🛡 Суточные дежурства</h2><p class="muted small">Автоматически отмечай даты 18, 21, 27 и 30 числа каждого месяца. После суток включается восстановление на следующий календарный день.</p><div class="stats">
+  <div class="stat"><div class="eyebrow">ВЫХОД</div><b>08:00</b></div><div class="stat"><div class="eyebrow">НАЧАЛО</div><b>08:20</b></div><div class="stat"><div class="eyebrow">ОКОНЧАНИЕ</div><b>10:00</b><div class="small muted">следующий день</div></div><div class="stat"><div class="eyebrow">ДОМА</div><b>11:30</b><div class="small muted">ориентировочно</div></div>
+ </div><div id="dutycalendar" style="margin-top:15px"></div><div class="greenbox" style="margin-top:14px"><b>Режим восстановления</b><ul class="small"><li>Поесть и поспать.</li><li>Без такси и тяжёлых тренировок.</li><li>Не планировать уборку и наверстывание дел.</li><li>Возвращаться к обычному режиму по самочувствию.</li></ul></div></div>
+</section>
+
+<section id="stats" class="panel hide">
+ <div class="section"><h2>🧙 Характеристики героя</h2><div id="attributes" class="stack"></div></div>
+ <div class="section"><h2>🏅 Достижения</h2><div class="stack" id="achievements"></div></div>
+ <div class="section"><h2>💾 Сохранение игры</h2><p class="small muted">Прогресс автоматически сохраняется на этом устройстве в браузере. Для переноса на другое устройство можно скачать резервную копию.</p><div class="controls"><button id="export">Экспорт сохранения</button><button id="importbtn">Импорт</button><input id="importfile" type="file" accept="application/json" class="hide"></div><button id="wipe" class="ghost" style="margin-top:9px;color:var(--danger)">Сбросить весь прогресс</button></div>
+</section>
+
+<div class="section"><div class="row"><b>💡 Советы героя</b><button class="ghost" id="tipsbtn">Открыть / скрыть</button></div><div id="tips" class="small muted hide" style="margin-top:10px">• Сон около 22:00 — приоритет.<br>• Пятница — время для отношений.<br>• После суточного дежурства — восстановление без штрафов.<br>• Не превращай каждый свободный вечер в такси.<br>• Пропущенный квест — не поражение.</div></div>
+<footer class="footer">LIFE RPG · ТВОЯ ЖИЗНЬ — ТВОЯ ИГРА<br>Данные хранятся локально на этом устройстве.</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
