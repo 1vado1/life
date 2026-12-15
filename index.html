@@ -44,7 +44,7 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;margin:20px 0 6px}h2{font-
 <section id="map" class="panel">
  <div class="section">
   <div class="row"><div><div class="eyebrow">ВЫБЕРИ ИГРОВОЙ ДЕНЬ</div><h2 style="margin-top:5px">Карта недели</h2></div><span class="pill" id="daycount">0 квестов</span></div>
-  <div class="days" id="days"></div>
+  <div class="days" id="days"></div><div class="controls" style="margin-top:9px"><button id="prevday" aria-label="Предыдущий день">← День</button><button id="todaybtn">Сегодня</button><button id="nextday" aria-label="Следующий день">День →</button></div>
  </div>
  <div class="section">
   <div class="row"><div><div class="eyebrow" id="daylabel">ПОНЕДЕЛЬНИК</div><h2 id="daytitle">Учёба · Верх тела</h2></div><div style="text-align:right"><div class="big" style="font-size:1.3rem" id="dayxp">0 XP</div><div class="small muted" id="dayprogress">0 выполнено</div></div></div>
@@ -91,7 +91,7 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;margin:20px 0 6px}h2{font-
 <section id="stats" class="panel hide">
  <div class="section"><h2>🧙 Характеристики героя</h2><div id="attributes" class="stack"></div></div>
  <div class="section"><h2>🏅 Достижения</h2><div class="stack" id="achievements"></div></div>
- <div class="section"><h2>💾 Сохранение игры</h2><p class="small muted">Прогресс автоматически сохраняется на этом устройстве в браузере. Для переноса на другое устройство можно скачать резервную копию.</p><div class="controls"><button id="export">Экспорт сохранения</button><button id="importbtn">Импорт</button><input id="importfile" type="file" accept="application/json" class="hide"></div><button id="wipe" class="ghost" style="margin-top:9px;color:var(--danger)">Сбросить весь прогресс</button></div>
+ <div class="section"><h2>💾 Сохранение игры</h2><p class="small muted">Прогресс автоматически сохраняется на этом устройстве. Доступны резервная копия и проверка импорта. Для защиты от потери данных регулярно экспортируй копию отдельно.</p><div class="controls"><button id="export">Экспорт сохранения</button><button id="importbtn">Импорт</button><input id="importfile" type="file" accept="application/json" class="hide"></div><button id="wipe" class="ghost" style="margin-top:9px;color:var(--danger)">Сбросить весь прогресс</button></div>
 </section>
 
 <div class="section"><div class="row"><b>💡 Советы героя</b><button class="ghost" id="tipsbtn">Открыть / скрыть</button></div><div id="tips" class="small muted hide" style="margin-top:10px">• Сон около 22:00 — приоритет.<br>• Пятница — время для отношений.<br>• После суточного дежурства — восстановление без штрафов.<br>• Не превращай каждый свободный вечер в такси.<br>• Пропущенный квест — не поражение.</div></div>
