@@ -1,0 +1,142 @@
+[
+  {
+    "path": "AUDIT_REPORT_RU.txt",
+    "size": 5672,
+    "sha256": "0ad722e04183b6599fc60b24ee649d38578d3ac7f3931dcc56cdccb3a43796f3"
+  },
+  {
+    "path": "LIFE_RPG_2_0_Calendar_GoogleSync.zip",
+    "size": 16581,
+    "sha256": "d0c0cc26a21b08a039897bc0499176895e0acaf48bd4eb8816516d832f57c3e6"
+  },
+  {
+    "path": "LIFE_RPG_CORE_DATABASE_v2.zip",
+    "size": 17641,
+    "sha256": "0babe2b2c6931bc8818c6f236eb5e3fa0bbb30d8b972add38129c8baaaba0f34"
+  },
+  {
+    "path": "LIFE_RPG_Installable_App.zip",
+    "size": 12247,
+    "sha256": "fba9b022b7258cb2ecdec028b0e3eff63c28d340e150b5c0a521fa6393518b1e"
+  },
+  {
+    "path": "source_snapshots/calendar/README_RU.txt",
+    "size": 2142,
+    "sha256": "34eadf5a4f6e08c0acb8e3ffd152f656142a314a549ba36c0d8f4de00671dbd4"
+  },
+  {
+    "path": "source_snapshots/calendar/app.js",
+    "size": 22955,
+    "sha256": "0fdd4b2caf89913030b98ce4f2c7d6fc618e326311de0f72f447e602d39b8d2a"
+  },
+  {
+    "path": "source_snapshots/calendar/icon.svg",
+    "size": 341,
+    "sha256": "92864dfa7e4c6637aad00f28f23d46381eb38fce47cc44115e7f924a965fab9b"
+  },
+  {
+    "path": "source_snapshots/calendar/index.html",
+    "size": 18682,
+    "sha256": "309670ce81524e71b585bf4f7e3815a39a971aa1ed17e93206c3e545183be0db"
+  },
+  {
+    "path": "source_snapshots/calendar/manifest.webmanifest",
+    "size": 322,
+    "sha256": "e4fcd921dfb36b415eec223a9e4ccd354b9ea68939cb883ad5de99252adcca50"
+  },
+  {
+    "path": "source_snapshots/calendar/sw.js",
+    "size": 693,
+    "sha256": "1be8f866a0b6d6e83f015b110665d3fbe472a700deb08d00295ff57dbbcaffa7"
+  },
+  {
+    "path": "source_snapshots/installable/LIFE_RPG/README_RU.txt",
+    "size": 1616,
+    "sha256": "5e9db4ac83049b4fc8bd1b6f683079e038b082c9783157c280925f1df800bedc"
+  },
+  {
+    "path": "source_snapshots/installable/LIFE_RPG/app.js",
+    "size": 14928,
+    "sha256": "586fd76a73e4056a805136ab900ca49c1f92a946e11513c6eeccd52e9b5d48cd"
+  },
+  {
+    "path": "source_snapshots/installable/LIFE_RPG/icon.svg",
+    "size": 392,
+    "sha256": "004e58d1cbb86a1e7636eccb8ebd0db35c822d42646faae4cf1216a035664351"
+  },
+  {
+    "path": "source_snapshots/installable/LIFE_RPG/index.html",
+    "size": 14408,
+    "sha256": "bcb942959c3fc164b54a202de7d6e05e03f8fbdb962e382c21d172cd78e02590"
+  },
+  {
+    "path": "source_snapshots/installable/LIFE_RPG/manifest.webmanifest",
+    "size": 493,
+    "sha256": "102358cffdb4b137b6e185ccffcd09f2eb90dde9112d4721d70af321da17831a"
+  },
+  {
+    "path": "source_snapshots/installable/LIFE_RPG/sw.js",
+    "size": 624,
+    "sha256": "0a691d6119cee20ff222f0ae0197e45545888ec690abb582d4df13c8c1338160"
+  },
+  {
+    "path": "source_snapshots/core/LIFE_RPG/README_RU.txt",
+    "size": 4657,
+    "sha256": "2175b88988d25aeec58ce9bc81f0e3ff35cec0f589dc97dded4be52db1a3417c"
+  },
+  {
+    "path": "source_snapshots/core/LIFE_RPG/app.js",
+    "size": 26531,
+    "sha256": "67d41a92fd61bdabe90b5ac8e95bf1681a46d3a84bb9a93e564afa01b5c2aeea"
+  },
+  {
+    "path": "source_snapshots/core/LIFE_RPG/icon.svg",
+    "size": 392,
+    "sha256": "004e58d1cbb86a1e7636eccb8ebd0db35c822d42646faae4cf1216a035664351"
+  },
+  {
+    "path": "source_snapshots/core/LIFE_RPG/index.html",
+    "size": 14737,
+    "sha256": "f12243c87a9713592f65b82ba587aa0e918fbd99ff37acf87e06a9595dfd8bfa"
+  },
+  {
+    "path": "source_snapshots/core/LIFE_RPG/manifest.webmanifest",
+    "size": 493,
+    "sha256": "102358cffdb4b137b6e185ccffcd09f2eb90dde9112d4721d70af321da17831a"
+  },
+  {
+    "path": "source_snapshots/core/LIFE_RPG/sw.js",
+    "size": 624,
+    "sha256": "6074cbd96ac176c3712fca5a72a2bfb34645b08db0a743ad270cade1e1c0bad1"
+  },
+  {
+    "path": "candidate_calendar_snapshot/README_RU.txt",
+    "size": 2142,
+    "sha256": "34eadf5a4f6e08c0acb8e3ffd152f656142a314a549ba36c0d8f4de00671dbd4"
+  },
+  {
+    "path": "candidate_calendar_snapshot/app.js",
+    "size": 22955,
+    "sha256": "0fdd4b2caf89913030b98ce4f2c7d6fc618e326311de0f72f447e602d39b8d2a"
+  },
+  {
+    "path": "candidate_calendar_snapshot/icon.svg",
+    "size": 341,
+    "sha256": "92864dfa7e4c6637aad00f28f23d46381eb38fce47cc44115e7f924a965fab9b"
+  },
+  {
+    "path": "candidate_calendar_snapshot/index.html",
+    "size": 18682,
+    "sha256": "309670ce81524e71b585bf4f7e3815a39a971aa1ed17e93206c3e545183be0db"
+  },
+  {
+    "path": "candidate_calendar_snapshot/manifest.webmanifest",
+    "size": 322,
+    "sha256": "e4fcd921dfb36b415eec223a9e4ccd354b9ea68939cb883ad5de99252adcca50"
+  },
+  {
+    "path": "candidate_calendar_snapshot/sw.js",
+    "size": 693,
+    "sha256": "1be8f866a0b6d6e83f015b110665d3fbe472a700deb08d00295ff57dbbcaffa7"
+  }
+]
